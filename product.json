@@ -1,26 +1,22 @@
 {
-  "name": "Zalo bulk number profile",
+  "name": "Zalo number profile API",
   "brand": "AvatarLookup",
   "repository": "avatarlookup/zalo-bulk-profile-api",
-  "description": "Upload numbers and download the Zalo profile data, avatar included.",
+  "description": "Upload numbers: Zalo user ID and avatar URL, plus category, age, gender and skin tone recognised from the avatar.",
   "official_site": "https://avatarlookup.com",
-  "landing_page": "https://avatarlookup.com/products/zalo_profile_batch",
   "canonical_docs": "https://avatarlookup.com/api-docs",
-  "base_url": "https://avatarlookup.com",
+  "base_url": "https://api.avatarlookup.com",
   "auth": {
     "type": "api_key",
-    "header": "X-API-Key"
+    "header": "X-API-Key",
+    "env": "AVATARLOOKUP_API_KEY"
   },
-  "mode": "async-bulk",
-  "product": "zalo_profile_batch",
-  "identifier_kind": "phone",
-  "requires_country": true,
   "endpoints": {
-    "submit": {
+    "bulk_submit": {
       "method": "POST",
       "path": "/api/v1/bulk-tasks"
     },
-    "status": {
+    "bulk_status": {
       "method": "GET",
       "path": "/api/v1/bulk-tasks/{id}"
     },
@@ -29,64 +25,32 @@
       "path": "/api/v1/balance"
     }
   },
-  "limits": {
-    "min_items": 1000,
-    "max_items": 500000,
-    "poll_interval_seconds": 30,
-    "file_formats": [
-      "txt",
-      "csv"
-    ]
-  },
-  "result_fields": [
+  "products": [
     {
-      "name": "identifier",
-      "example": "12345678900",
-      "description": "Submitted identifier, used to join the result to the input. Phone identifiers include their country code."
-    },
-    {
-      "name": "activated",
-      "example": "true",
-      "description": "The determined positive/negative signal for this product; interpret it in the product context."
-    },
-    {
-      "name": "uid",
-      "example": "452114152",
-      "description": "Platform user ID when available."
-    },
-    {
-      "name": "avatar_url",
-      "example": "https://s160-ava-talk.zadn.vn/example.jpg",
-      "description": "Public avatar URL when available; an empty value does not reveal a private image."
-    },
-    {
-      "name": "category",
-      "example": "individual portrait",
-      "description": "Image category estimated from the avatar."
-    },
-    {
-      "name": "age",
-      "example": "31",
-      "description": "Age estimated from the avatar, not a verified personal fact."
-    },
-    {
-      "name": "gender",
-      "example": "male",
-      "description": "Gender presentation estimated from the avatar."
-    },
-    {
-      "name": "skin_color",
-      "example": "asian",
-      "description": "Skin-tone estimate derived from the avatar."
+      "code": "zalo_profile_batch",
+      "name": "Zalo number profile (bulk)",
+      "mode": "bulk",
+      "input": "phone",
+      "landing_page": "https://avatarlookup.com/products/zalo_profile_batch",
+      "fields": [
+        "identifier",
+        "registered",
+        "uid",
+        "avatar_url",
+        "category",
+        "age",
+        "gender",
+        "skin_color"
+      ],
+      "bulk": {
+        "min_items": 1,
+        "max_items": 500000,
+        "min_billable": 500,
+        "country_required": true
+      }
     }
   ],
-  "statuses": [
-    "processing",
-    "success",
-    "failed"
-  ],
   "pricing_url": "https://avatarlookup.com/pricing",
-  "maintainer": "AvatarLookup",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-11-30"
 }
