@@ -8,11 +8,15 @@ Upload numbers: Zalo user ID and avatar URL, plus category, age, gender and skin
 - **Get an API key:** https://avatarlookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=avatarlookup_zalo-bulk-profile-api
 - **Pricing:** https://avatarlookup.com/pricing
 
+Upload 1–500,000 numbers, one country per task. Use digits including the country code, without a plus sign or spaces. The 500-entry minimum applies to billing only when there are billable results.
+
+Portrait estimates describe the image. They cannot verify a person’s identity or age.
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
 |---|---|---|---|---|
-| Zalo number profile (bulk) | `zalo_profile_batch` | Bulk file task | phone number (E.164) | https://avatarlookup.com/products/zalo_profile_batch |
+| Zalo number profile (bulk) | `zalo_profile_batch` | Bulk file task | phone number (E.164) | https://avatarlookup.com/products/zalo_profile |
 
 ## Zalo number profile (bulk) (`zalo_profile_batch`)
 
@@ -94,10 +98,10 @@ curl "https://api.avatarlookup.com/api/v1/bulk-tasks/TASK_ID" \
 
 | Column | Example | Description |
 |---|---|---|
-| `identifier` | 12345678900 | The submitted number as plain digits with the country code, no plus sign or spaces (e.g. 12345678900). |
+| `identifier` | 16175550158 | The submitted number as plain digits with the country code, no plus sign or spaces (e.g. 16175550158). |
 | `registered` | true | Whether the number is registered on Zalo: true or false. When it is not true, every other column in that row is left empty. |
 | `uid` | 452114152 | Zalo user ID. |
-| `avatar_url` | https://s160-ava-talk.zadn.vn/example.jpg | Avatar URL; empty when the account has no avatar. |
+| `avatar_url` | https://cdn.example.com/avatar.jpg | Avatar URL; empty when the account has no avatar. |
 | `category` | individual portrait | What the avatar shows: individual portrait, group photo, cartoon avatar, pet avatar, landscape, object and so on; unknown when it cannot be recognised, empty when there is no avatar. |
 | `age` | 31 | Age estimated from the avatar; empty when it cannot be estimated. |
 | `gender` | male | Gender estimated from the avatar: male or female; unknown when it cannot be recognised, empty when there is no avatar. |
@@ -163,4 +167,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by AvatarLookup.*
+*Last reviewed: 2026-12-14 · Maintained by AvatarLookup.*
